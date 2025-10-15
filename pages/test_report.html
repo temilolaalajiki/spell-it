@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Report - Spell-It Kids</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fspellitk7537back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 font-poppins overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="10" cy="10" r="1" fill="#F59E0B"/>
+                    <circle cx="5" cy="5" r="0.5" fill="#EC4899"/>
+                    <circle cx="15" cy="15" r="0.5" fill="#10B981"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#stars)"/>
+        </svg>
+    </div>
+
+    <!-- Confetti Animation Elements -->
+    <div class="absolute inset-0 pointer-events-none" id="confetti-container">
+        <div class="absolute top-10 left-10 text-2xl animate-bounce breathing" style="animation-delay: 0.2s;">🎉</div>
+        <div class="absolute top-16 right-12 text-xl animate-bounce breathing" style="animation-delay: 0.8s;">⭐</div>
+        <div class="absolute top-32 left-1/4 text-lg animate-bounce breathing" style="animation-delay: 1.2s;">🌟</div>
+        <div class="absolute top-20 right-1/4 text-2xl animate-bounce breathing" style="animation-delay: 0.6s;">🎊</div>
+        <div class="absolute bottom-32 left-8 text-xl animate-bounce breathing" style="animation-delay: 1.5s;">🏆</div>
+        <div class="absolute bottom-20 right-8 text-2xl animate-bounce breathing" style="animation-delay: 0.4s;">✨</div>
+        <div class="absolute bottom-40 right-1/3 text-lg animate-bounce breathing" style="animation-delay: 1.8s;">🎈</div>
+        <div class="absolute bottom-28 left-1/3 text-xl animate-bounce breathing" style="animation-delay: 1.0s;">🌈</div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center p-4 z-50" id="test-report-modal">
+        <!-- Modal Content -->
+        <div class="bg-white rounded-3xl shadow-modal max-w-md w-full mx-4 p-8 text-center transform animate-bounce-haptic" id="modal-content">
+            <!-- Celebration Icon -->
+            <div class="mb-6 animate-bounce-haptic">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full shadow-soft mb-4 micro-celebrate">
+                    <span class="text-5xl" id="celebration-emoji">🏆</span>
+                </div>
+            </div>
+
+            <!-- Score Display -->
+            <div class="mb-8" id="score-section">
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4 leading-tight" id="score-text">
+                    You got <span class="text-blue-600" id="score-number">4</span> out of 5!
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-2" id="encouragement-text">
+                    Great job spelling!
+                </p>
+                <div class="flex justify-center space-x-2 text-2xl" id="star-rating">
+                    <span class="text-yellow-400">⭐</span>
+                    <span class="text-yellow-400">⭐</span>
+                    <span class="text-yellow-400">⭐</span>
+                    <span class="text-yellow-400">⭐</span>
+                    <span class="text-gray-300">⭐</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-4" id="action-buttons">
+                <!-- Play Again Button -->
+                <button 
+                    onclick="playAgain()"
+                    class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-6 px-8 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce group"
+                    aria-label="Play another round with the same level"
+                >
+                    <div class="flex items-center justify-center space-x-3">
+                        <span class="text-3xl group-hover:animate-bounce">🔄</span>
+                        <span class="text-xl md:text-2xl font-bold">Play Again</span>
+                    </div>
+                </button>
+
+                <!-- Change Level Button -->
+                <button 
+                    onclick="changeLevel()"
+                    class="w-full bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white font-bold py-6 px-8 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce group"
+                    aria-label="Go back to level selection screen"
+                >
+                    <div class="flex items-center justify-center space-x-3">
+                        <span class="text-3xl group-hover:animate-bounce">⚙️</span>
+                        <span class="text-xl md:text-2xl font-bold">Change Level</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Fun Achievement Badge -->
+            <div class="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl border-2 border-green-200" id="achievement-badge">
+                <div class="flex items-center justify-center space-x-2">
+                    <span class="text-2xl">🎯</span>
+                    <span class="text-sm md:text-base font-semibold text-green-700" id="achievement-text">
+                        Spelling Champion!
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Test Report Functionality -->
+    <script>
+        // Initialize the test report when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTestReport();
+            playCompletionSound();
+            animateModalEntrance();
+        });
+
+        function initializeTestReport() {
+            // Get score from localStorage or use default
+            const score = localStorage.getItem('currentScore') || '4';
+            const totalQuestions = 5;
+            
+            // Update score display
+            document.getElementById('score-number').textContent = score;
+            
+            // Update encouragement text based on score
+            const encouragementText = getEncouragementText(parseInt(score));
+            document.getElementById('encouragement-text').textContent = encouragementText;
+            
+            // Update celebration emoji based on score
+            const celebrationEmoji = getCelebrationEmoji(parseInt(score));
+            document.getElementById('celebration-emoji').textContent = celebrationEmoji;
+            
+            // Update star rating
+            updateStarRating(parseInt(score));
+            
+            // Update achievement text
+            const achievementText = getAchievementText(parseInt(score));
+            document.getElementById('achievement-text').textContent = achievementText;
+        }
+
+        function getEncouragementText(score) {
+            if (score === 5) return "Perfect! You're a spelling superstar!";
+            if (score === 4) return "Excellent work! Almost perfect!";
+            if (score === 3) return "Good job! Keep practicing!";
+            if (score === 2) return "Nice try! You're getting better!";
+            return "Great effort! Practice makes perfect!";
+        }
+
+        function getCelebrationEmoji(score) {
+            if (score === 5) return "🏆";
+            if (score >= 4) return "🌟";
+            if (score >= 3) return "👏";
+            return "💪";
+        }
+
+        function getAchievementText(score) {
+            if (score === 5) return "Perfect Score Champion!";
+            if (score === 4) return "Spelling Star!";
+            if (score === 3) return "Word Warrior!";
+            if (score === 2) return "Learning Hero!";
+            return "Brave Speller!";
+        }
+
+        function updateStarRating(score) {
+            const starContainer = document.getElementById('star-rating');
+            starContainer.innerHTML = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('span');
+                star.className = i <= score ? 'text-yellow-400' : 'text-gray-300';
+                star.textContent = '⭐';
+                starContainer.appendChild(star);
+            }
+        }
+
+        function animateModalEntrance() {
+            const modal = document.getElementById('modal-content');
+            modal.style.transform = 'scale(0.8) translateY(20px)';
+            modal.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.transition = 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                modal.style.transform = 'scale(1) translateY(0)';
+                modal.style.opacity = '1';
+            }, 100);
+        }
+
+        function playAgain() {
+            // Add celebration animation
+            const button = event.target.closest('button');
+            button.classList.add('celebrate');
+            
+            // Play selection sound
+            playSelectionSound();
+            
+            // Clear current score from localStorage
+            localStorage.removeItem('currentScore');
+            localStorage.removeItem('currentQuestionIndex');
+            localStorage.removeItem('currentWords');
+            
+            // Navigate back to main game screen after brief delay
+            setTimeout(() => {
+                window.location.href = 'main_game_screen.html';
+            }, 300);
+        }
+
+        function changeLevel() {
+            // Add celebration animation
+            const button = event.target.closest('button');
+            button.classList.add('celebrate');
+            
+            // Play selection sound
+            playSelectionSound();
+            
+            // Clear all game data from localStorage
+            localStorage.removeItem('selectedLevel');
+            localStorage.removeItem('currentScore');
+            localStorage.removeItem('currentQuestionIndex');
+            localStorage.removeItem('currentWords');
+            
+            // Navigate back to level selection screen after brief delay
+            setTimeout(() => {
+                window.location.href = 'level_selection.html';
+            }, 300);
+        }
+
+        function playCompletionSound() {
+            // Create celebration sound sequence
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play a series of ascending notes for celebration
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                
+                notes.forEach((frequency, index) => {
+                    setTimeout(() => {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                    }, index * 150);
+                });
+            } catch (error) {
+                console.log('Audio not available');
+            }
+        }
+
+        function playSelectionSound() {
+            // Create a simple audio context for button feedback
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (error) {
+                console.log('Audio not available');
+            }
+        }
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                playAgain();
+            } else if (event.key === 'Escape') {
+                changeLevel();
+            }
+        });
+
+        // Add touch feedback for mobile devices
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            button.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Prevent modal from closing when clicking outside
+        document.getElementById('test-report-modal').addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+
+        // Add confetti animation on load
+        setTimeout(() => {
+            const confettiElements = document.querySelectorAll('#confetti-container > div');
+            confettiElements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.animation = `bounce 1s ease-in-out infinite, breathe 2s ease-in-out infinite`;
+                }, index * 200);
+            });
+        }, 500);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

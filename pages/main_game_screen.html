@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spell It! - Spell-It Kids</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="../public/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spell-It Kids">
+    <link rel="apple-touch-icon" href="../public/favicon.ico">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fspellitk7537back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 font-poppins">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="10" cy="10" r="1" fill="#F59E0B"/>
+                    <circle cx="5" cy="5" r="0.5" fill="#EC4899"/>
+                    <circle cx="15" cy="15" r="0.5" fill="#10B981"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#stars)"/>
+        </svg>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative h-screen flex flex-col px-4 py-3 sm:py-4">
+        <!-- Header with Score -->
+        <header class="text-center mb-3 sm:mb-4 flex-shrink-0" id="game-header">
+            <div class="inline-flex items-center justify-center bg-white rounded-3xl shadow-card px-4 sm:px-6 py-2 sm:py-3 mb-2 sm:mb-3">
+                <span class="text-xl sm:text-2xl mr-2">⭐</span>
+                <div class="text-left">
+                    <div class="text-xs text-slate-600 font-medium">Score</div>
+                    <div class="text-xl sm:text-2xl font-bold text-slate-800" id="score-display">0</div>
+                </div>
+            </div>
+            <div class="text-sm sm:text-base text-slate-600">
+                Word <span id="current-word-number">1</span> of 5
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="flex-1 flex flex-col items-center justify-center max-w-md mx-auto w-full min-h-0">
+            <!-- Play Button -->
+            <div class="text-center mb-4 sm:mb-6">
+                <div class="flex items-center justify-center mb-3 sm:mb-4">
+                    <button 
+                        id="play-button"
+                        onclick="playCurrentWord()"
+                        class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-white rounded-full shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce group flex items-center justify-center"
+                        aria-label="Play word audio"
+                    >
+                        <span class="text-3xl sm:text-4xl md:text-5xl group-hover:animate-bounce">🐝</span>
+                    </button>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base font-medium">Tap to hear the word!</p>
+            </div>
+
+            <!-- Input Field -->
+            <div class="w-full space-y-3 mb-4">
+                <input 
+                    type="text" 
+                    id="spelling-input"
+                    placeholder="Type the word you heard..."
+                    class="w-full px-4 py-3 text-lg sm:text-xl text-center bg-white border-2 border-slate-200 rounded-3xl shadow-soft focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all duration-200"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    maxlength="20"
+                >
+                
+                <!-- Submit Button -->
+                <button 
+                    id="submit-button"
+                    onclick="submitSpelling()"
+                    class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 px-6 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce text-base sm:text-lg"
+                    disabled
+                >
+                    Submit Spelling ✨
+                </button>
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="feedback-area" class="text-center min-h-[40px] flex items-center justify-center mb-3">
+                <div id="feedback-message" class="text-lg sm:text-xl font-bold opacity-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Hint Button -->
+            <button 
+                id="hint-button"
+                onclick="showHint()"
+                class="bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600 text-white font-bold py-2 px-4 sm:px-5 rounded-2xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce opacity-0 transition-opacity duration-300 text-sm"
+                style="display: none;"
+            >
+                💡 Need a hint?
+            </button>
+        </main>
+
+        <!-- Navigation Footer -->
+        <div class="text-center mt-4 mb-3 flex-shrink-0">
+            <button 
+                onclick="goToLevelSelection()"
+                class="text-slate-500 hover:text-slate-700 font-medium transition-colors duration-200 text-sm"
+            >
+                ← Change Level
+            </button>
+        </div>
+
+        <!-- Copyright Footer -->
+        <footer class="text-center py-2 flex-shrink-0">
+            <p class="text-xs text-slate-500">© 2025 Spell-It Kids. Made with ❤️ for young learners.</p>
+        </footer>
+
+        <!-- Fun Decorative Elements -->
+        <div class="absolute top-4 left-4 text-lg sm:text-xl animate-bounce breathing pointer-events-none" style="animation-delay: 0.5s;">🌟</div>
+        <div class="absolute top-6 right-4 text-base sm:text-lg animate-bounce breathing pointer-events-none" style="animation-delay: 1s;">🎨</div>
+        <div class="absolute bottom-20 left-6 text-base sm:text-lg animate-bounce breathing pointer-events-none" style="animation-delay: 1.5s;">📚</div>
+        <div class="absolute bottom-16 right-6 text-lg sm:text-xl animate-bounce breathing pointer-events-none" style="animation-delay: 2s;">🚀</div>
+    </div>
+
+    <!-- Game Complete Modal -->
+    <div id="game-complete-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <div class="bg-white rounded-3xl shadow-modal p-6 max-w-xs w-full text-center transform scale-95 transition-transform duration-300">
+            <div class="text-4xl sm:text-5xl mb-3">🎉</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-3">Great Job!</h2>
+            <p class="text-base sm:text-lg text-slate-600 mb-4">
+                You got <span id="final-score">0</span> out of 5!
+            </p>
+            <div class="space-y-3">
+                <button 
+                    onclick="playAgain()"
+                    class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce text-sm"
+                >
+                    🔄 Play Again
+                </button>
+                <button 
+                    onclick="goToLevelSelection()"
+                    class="w-full bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600 text-white font-bold py-3 px-6 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce text-sm"
+                >
+                    🎯 Change Level
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Game Logic -->
+    <script>
+        // Game State
+        let currentScore = 0;
+        let currentWordIndex = 0;
+        let currentWord = '';
+        let wordsCompleted = 0;
+        let selectedLevel = 'nursery';
+        let hasPlayedWord = false;
+        let hintsUsed = 0;
+
+        // Word Lists
+        const wordLists = {
+            nursery: ['cat', 'dog', 'sun', 'hat', 'run', 'big', 'red', 'fun', 'yes', 'mom', 'dad', 'car', 'toy', 'cup', 'bed'],
+            primary: ['school', 'friend', 'happy', 'water', 'house', 'green', 'light', 'music', 'story', 'magic', 'smile', 'brave', 'dream', 'peace', 'heart']
+        };
+
+        // Initialize Game
+        function initializeGame() {
+            selectedLevel = localStorage.getItem('selectedLevel') || 'nursery';
+            currentScore = 0;
+            currentWordIndex = 0;
+            wordsCompleted = 0;
+            hasPlayedWord = false;
+            hintsUsed = 0;
+            
+            updateScoreDisplay();
+            loadNewWord();
+            setupEventListeners();
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            const input = document.getElementById('spelling-input');
+            const submitButton = document.getElementById('submit-button');
+            
+            input.addEventListener('input', function() {
+                const hasText = this.value.trim().length > 0;
+                submitButton.disabled = !hasText || !hasPlayedWord;
+                
+                if (hasText && hasPlayedWord) {
+                    submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    submitButton.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            });
+            
+            input.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter' && !submitButton.disabled) {
+                    submitSpelling();
+                }
+            });
+        }
+
+        // Load New Word
+        function loadNewWord() {
+            const words = wordLists[selectedLevel];
+            const availableWords = words.filter(word => !usedWords.includes(word));
+            
+            if (availableWords.length === 0) {
+                usedWords = [];
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableWords.length);
+            currentWord = availableWords[randomIndex];
+            usedWords.push(currentWord);
+            
+            hasPlayedWord = false;
+            document.getElementById('spelling-input').value = '';
+            document.getElementById('spelling-input').focus();
+            document.getElementById('submit-button').disabled = true;
+            document.getElementById('submit-button').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('hint-button').style.display = 'none';
+            document.getElementById('hint-button').classList.add('opacity-0');
+            
+            clearFeedback();
+            updateWordCounter();
+        }
+
+        let usedWords = [];
+
+        // Play Current Word
+        function playCurrentWord() {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(currentWord);
+                utterance.rate = 0.7;
+                utterance.pitch = 1.2;
+                utterance.volume = 1;
+                
+                // Try to use a child-friendly voice
+                const voices = speechSynthesis.getVoices();
+                const childVoice = voices.find(voice => 
+                    voice.name.includes('Google UK English Female') || 
+                    voice.name.includes('Microsoft Zira') ||
+                    voice.lang.includes('en-US') && voice.name.includes('Female')
+                );
+                
+                if (childVoice) {
+                    utterance.voice = childVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+                hasPlayedWord = true;
+                
+                // Enable submit button if there's text
+                const input = document.getElementById('spelling-input');
+                if (input.value.trim().length > 0) {
+                    const submitButton = document.getElementById('submit-button');
+                    submitButton.disabled = false;
+                    submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                
+                // Show hint button after a delay
+                setTimeout(() => {
+                    const hintButton = document.getElementById('hint-button');
+                    hintButton.style.display = 'block';
+                    setTimeout(() => {
+                        hintButton.classList.remove('opacity-0');
+                    }, 100);
+                }, 3000);
+                
+                // Play sound effect
+                playSound('play');
+            } else {
+                alert('Speech synthesis not supported in this browser. The word is: ' + currentWord);
+                hasPlayedWord = true;
+            }
+        }
+
+        // Submit Spelling
+        function submitSpelling() {
+            const userInput = document.getElementById('spelling-input').value.trim().toLowerCase();
+            const isCorrect = userInput === currentWord.toLowerCase();
+            
+            if (isCorrect) {
+                currentScore++;
+                showFeedback('Correct! 🎉', 'success');
+                playSound('success');
+                animateSuccess();
+            } else {
+                showFeedback('Try again! 💪', 'error');
+                playSound('error');
+                animateError();
+            }
+            
+            updateScoreDisplay();
+            
+            // Move to next word after delay
+            setTimeout(() => {
+                wordsCompleted++;
+                if (wordsCompleted >= 5) {
+                    showGameComplete();
+                } else {
+                    loadNewWord();
+                }
+            }, 2000);
+        }
+
+        // Show Hint
+        function showHint() {
+            const userInput = document.getElementById('spelling-input').value.trim().toLowerCase();
+            const correctWord = currentWord.toLowerCase();
+            
+            if (userInput.length === 0) {
+                showFeedback(`The word has ${correctWord.length} letters! 💡`, 'hint');
+                return;
+            }
+            
+            let hintText = '';
+            for (let i = 0; i < Math.max(userInput.length, correctWord.length); i++) {
+                if (i < userInput.length && i < correctWord.length) {
+                    if (userInput[i] === correctWord[i]) {
+                        hintText += `<span class="text-green-500">${userInput[i]}</span>`;
+                    } else {
+                        hintText += `<span class="text-red-500">${userInput[i]}</span>`;
+                    }
+                } else if (i < correctWord.length) {
+                    hintText += `<span class="text-gray-400">_</span>`;
+                }
+            }
+            
+            document.getElementById('feedback-message').innerHTML = `💡 ${hintText}`;
+            document.getElementById('feedback-message').className = 'text-sm sm:text-base font-bold text-purple-600 opacity-100';
+            
+            hintsUsed++;
+            playSound('hint');
+        }
+
+        // Show Feedback
+        function showFeedback(message, type) {
+            const feedbackElement = document.getElementById('feedback-message');
+            feedbackElement.textContent = message;
+            feedbackElement.className = `text-lg sm:text-xl font-bold opacity-100 transition-all duration-300 ${
+                type === 'success' ? 'text-green-500' : 
+                type === 'error' ? 'text-red-500' : 
+                type === 'hint' ? 'text-purple-600' : 'text-slate-600'
+            }`;
+        }
+
+        // Clear Feedback
+        function clearFeedback() {
+            const feedbackElement = document.getElementById('feedback-message');
+            feedbackElement.className = 'text-lg sm:text-xl font-bold opacity-0 transition-all duration-300';
+        }
+
+        // Update Score Display
+        function updateScoreDisplay() {
+            document.getElementById('score-display').textContent = currentScore;
+        }
+
+        // Update Word Counter
+        function updateWordCounter() {
+            document.getElementById('current-word-number').textContent = wordsCompleted + 1;
+        }
+
+        // Animate Success
+        function animateSuccess() {
+            const gameArea = document.querySelector('main');
+            gameArea.classList.add('animate-bounce');
+            setTimeout(() => {
+                gameArea.classList.remove('animate-bounce');
+            }, 600);
+        }
+
+        // Animate Error
+        function animateError() {
+            const input = document.getElementById('spelling-input');
+            input.classList.add('animate-pulse');
+            setTimeout(() => {
+                input.classList.remove('animate-pulse');
+            }, 600);
+        }
+
+        // Play Sound Effects
+        function playSound(type) {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                if (type === 'success') {
+                    // Cheerful ding
+                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                } else if (type === 'error') {
+                    // Gentle boop
+                    oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                } else if (type === 'play') {
+                    // Play button sound
+                    oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                } else if (type === 'hint') {
+                    // Hint sound
+                    oscillator.frequency.setValueAtTime(500, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(700, audioContext.currentTime + 0.1);
+                    gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.15);
+                }
+            } catch (error) {
+                console.log('Audio not available');
+            }
+        }
+
+        // Show Game Complete Modal
+        function showGameComplete() {
+            document.getElementById('final-score').textContent = currentScore;
+            const modal = document.getElementById('game-complete-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('.bg-white').classList.remove('scale-95');
+            modal.querySelector('.bg-white').classList.add('scale-100');
+            
+            // Store final score
+            localStorage.setItem('lastGameScore', currentScore);
+            localStorage.setItem('lastGameTotal', 5);
+            
+            playSound('success');
+        }
+
+        // Play Again
+        function playAgain() {
+            const modal = document.getElementById('game-complete-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('.bg-white').classList.add('scale-95');
+            modal.querySelector('.bg-white').classList.remove('scale-100');
+            
+            // Reset game state
+            currentScore = 0;
+            currentWordIndex = 0;
+            wordsCompleted = 0;
+            hasPlayedWord = false;
+            hintsUsed = 0;
+            usedWords = [];
+            
+            updateScoreDisplay();
+            loadNewWord();
+        }
+
+        // Go to Level Selection
+        function goToLevelSelection() {
+            window.location.href = 'level_selection.html';
+        }
+
+        // Initialize game when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeGame();
+            
+            // Load voices for speech synthesis
+            if ('speechSynthesis' in window) {
+                speechSynthesis.getVoices();
+                speechSynthesis.addEventListener('voiceschanged', function() {
+                    speechSynthesis.getVoices();
+                });
+            }
+        });
+
+        // Add touch feedback for mobile devices
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                if (!this.disabled) {
+                    this.style.transform = 'scale(0.95)';
+                }
+            });
+            
+            button.addEventListener('touchend', function() {
+                if (!this.disabled) {
+                    this.style.transform = '';
+                }
+            });
+        });
+
+        // Prevent zoom on input focus for iOS
+        document.addEventListener('touchstart', function() {
+            const viewport = document.querySelector('meta[name=viewport]');
+            if (viewport) {
+                viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Level - Spell-It Kids</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spell-It Kids">
+    <link rel="apple-touch-icon" href="../public/favicon.ico">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fspellitk7537back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 font-poppins">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="10" cy="10" r="1" fill="#F59E0B"/>
+                    <circle cx="5" cy="5" r="0.5" fill="#EC4899"/>
+                    <circle cx="15" cy="15" r="0.5" fill="#10B981"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#stars)"/>
+        </svg>
+    </div>
+
+    <!-- PWA Installation Popup Modal -->
+    <div id="pwa-install-popup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm mx-4 p-6 transform scale-95 transition-all duration-300">
+            <!-- Popup Header -->
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full mb-4 animate-bounce">
+                    <span class="text-2xl">🐝</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Install Spell-It Kids!</h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                   
+                </p>
+            </div>
+
+            <!-- Benefits List -->
+            <div class="space-y-3 mb-6">
+                <div class="flex items-center space-x-3">
+                    <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 text-xs">✓</span>
+                    </span>
+                    <span class="text-sm text-slate-700">Play offline</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 text-xs">✓</span>
+                    </span>
+                    <span class="text-sm text-slate-700">Quick home screen access</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 text-xs">✓</span>
+                    </span>
+                    <span class="text-sm text-slate-700">No app store needed</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <button id="popup-install-btn" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95">
+                    <span class="flex items-center justify-center space-x-2">
+                        <span class="text-lg">🐝</span>
+                        <span>Install App</span>
+                    </span>
+                </button>
+                <button id="popup-later-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-6 rounded-xl transition-colors duration-200">
+                    Maybe Later
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Install Banner (Secondary Prompt) -->
+    <div id="pwa-banner" class="fixed top-0 left-0 right-0 bg-gradient-to-r from-yellow-400 to-yellow-500 text-white text-center py-2 px-4 z-50 transform -translate-y-full transition-transform duration-500">
+        <div class="flex items-center justify-between max-w-md mx-auto">
+            <div class="flex items-center">
+                <span class="text-lg mr-2">🐝</span>
+                <span class="text-xs font-medium">Install our app for offline play!</span>
+            </div>
+            <div class="flex gap-2">
+                <button id="banner-install" class="bg-white text-yellow-600 px-3 py-1 rounded-full text-xs font-bold hover:bg-yellow-50 transition-colors">Install</button>
+                 <button id="banner-close" class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-bold hover:bg-yellow-200 transition-colors">Cancel</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative min-h-screen flex flex-col items-center justify-center px-4 py-4">
+        <!-- Header Section -->
+        <header class="text-center mb-4 animate-bounce-haptic">
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full shadow-soft micro-celebrate mb-0">
+                    <span class="text-3xl">&#x2728;</span>
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-2 leading-tight">
+                Choose Your Level!
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-md mx-auto">
+                Pick the perfect spelling challenge for you
+            </p>
+        </header>
+
+        <!-- Level Selection Buttons -->
+        <main class="w-full max-w-md mx-auto space-y-2" id="level-selection">
+            <!-- Nursery Level Button -->
+            <button 
+                onclick="selectLevel('nursery')"
+                class="w-full bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white font-bold py-8 px-8 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce group"
+                aria-label="Select Nursery Level for younger children"
+            >
+                <div class="flex items-center justify-center space-x-4">
+                    <span class="text-4xl group-hover:animate-bounce">🌈</span>
+                    <div class="text-left">
+                        <div class="text-2xl md:text-3xl font-bold">Nursery Level</div>
+                        <div class="text-pink-100 text-sm md:text-base font-medium">Ages 4-6 • Easy words</div>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Primary Level Button -->
+            <button 
+                onclick="selectLevel('primary')"
+                class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-8 px-8 rounded-3xl shadow-card hover:shadow-lg transform transition-all duration-200 hover:scale-105 active:scale-95 micro-celebrate haptic-bounce group"
+                aria-label="Select Primary Level for older children"
+            >
+                <div class="flex items-center justify-center space-x-4">
+                    <span class="text-4xl group-hover:animate-bounce">✏️</span>
+                    <div class="text-left">
+                        <div class="text-2xl md:text-3xl font-bold">Primary Level</div>
+                        <div class="text-blue-100 text-sm md:text-base font-medium">Ages 7-10 • Challenge words</div>
+                    </div>
+                </div>
+            </button>
+        </main>
+
+        <!-- Fun Decorative Elements -->
+        <div class="absolute top-10 left-10 text-3xl animate-bounce breathing" style="animation-delay: 0.5s;">🐝</div>
+        <div class="absolute top-20 right-10 text-2xl animate-bounce breathing" style="animation-delay: 1s;">⭐</div>
+        <div class="absolute bottom-20 left-16 text-2xl animate-bounce breathing" style="animation-delay: 1.5s;">🎨</div>
+        <div class="absolute bottom-10 right-16 text-3xl animate-bounce breathing" style="animation-delay: 2s;">🚀</div>
+
+        <!-- Footer -->
+        <footer class="absolute bottom-2 text-center text-slate-500 text-xs">
+            <p>© 2025 Spell-It Kids. Made with ❤️ for young learners</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Level Selection -->
+<script>
+/* =========================================
+   Level Selection Function
+   ========================================= */
+function selectLevel(level) {
+    // Store selected level in localStorage for the game to use
+    localStorage.setItem('selectedLevel', level);
+    
+    // Show loading state
+    const buttons = document.querySelectorAll('#level-selection button');
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+    });
+    
+    // Add a brief delay for better UX, then navigate
+    setTimeout(() => {
+        // Navigate to main game screen
+        window.location.href = 'main_game_screen.html';
+    }, 500);
+}
+
+/* =========================================
+   PWA Install Variables & Deferred Prompt
+   ========================================= */
+let deferredPrompt = null;           // Used by main install popup
+let bannerDeferredPrompt = null;     // Used by banner
+let installPopupShown = localStorage.getItem('pwaInstallPopupShown') === 'true';
+let bannerDismissed = localStorage.getItem('pwaBannerDismissed') === 'true';
+let isBeforeInstallPromptFired = false;
+
+/* =========================================
+   Capture beforeinstallprompt once
+   ========================================= */
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    bannerDeferredPrompt = e;
+    isBeforeInstallPromptFired = true;
+    console.log('beforeinstallprompt captured for popup and banner');
+});
+
+/* =========================================
+   Helper: Check if app is installed
+   ========================================= */
+function isAppInstalled() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+           (window.navigator.standalone === true);
+}
+
+/* =========================================
+   Show PWA Install Popup (Main Prompt)
+   ========================================= */
+function showInstallPopup() {
+    if (installPopupShown || isAppInstalled()) return;
+
+    const popup = document.getElementById('pwa-install-popup');
+    const installBtn = document.getElementById('popup-install-btn');
+    const laterBtn = document.getElementById('popup-later-btn');
+
+    setTimeout(() => {
+        popup.classList.remove('opacity-0', 'pointer-events-none');
+        popup.querySelector('.bg-white').classList.remove('scale-95');
+        popup.querySelector('.bg-white').classList.add('scale-100');
+        console.log('PWA install popup displayed after 2 seconds');
+    }, 2000);
+
+    installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log('User choice:', outcome);
+            if (outcome === 'accepted') localStorage.setItem('pwaInstalled', 'true');
+            deferredPrompt = null;
+        } else {
+            showInstallBanner();
+        }
+        hideInstallPopup();
+        localStorage.setItem('pwaInstallPopupShown', 'true');
+    });
+
+    laterBtn.addEventListener('click', () => {
+        hideInstallPopup();
+        localStorage.setItem('pwaInstallPopupShown', 'true');
+        // Show banner after 30 seconds
+        setTimeout(() => {
+            if (!bannerDismissed && !isAppInstalled()) showInstallBanner();
+        }, 30000);
+    });
+
+    popup.addEventListener('click', (e) => {
+        if (e.target === popup) {
+            hideInstallPopup();
+            localStorage.setItem('pwaInstallPopupShown', 'true');
+        }
+    });
+}
+
+/* =========================================
+   Hide Install Popup
+   ========================================= */
+function hideInstallPopup() {
+    const popup = document.getElementById('pwa-install-popup');
+    if (!popup) return;
+    popup.classList.add('opacity-0', 'pointer-events-none');
+    popup.querySelector('.bg-white').classList.add('scale-95');
+    popup.querySelector('.bg-white').classList.remove('scale-100');
+}
+
+/* =========================================
+   Show Secondary Banner
+   ========================================= */
+function showInstallBanner() {
+    const banner = document.getElementById('pwa-banner');
+    if (!banner) return console.error('Banner element not found');
+
+    const existingInstallBtn = document.getElementById('banner-install');
+    const existingCloseBtn = document.getElementById('banner-close');
+
+    const installBtn = existingInstallBtn.cloneNode(true);
+    const closeBtn = existingCloseBtn.cloneNode(true);
+
+    existingInstallBtn.parentNode.replaceChild(installBtn, existingInstallBtn);
+    existingCloseBtn.parentNode.replaceChild(closeBtn, existingCloseBtn);
+
+    banner.classList.remove('-translate-y-full');
+
+    installBtn.addEventListener('click', async () => {
+        console.log('Banner install button clicked, bannerDeferredPrompt:', bannerDeferredPrompt);
+        if (bannerDeferredPrompt) {
+            console.log('Showing banner install prompt');
+            bannerDeferredPrompt.prompt();
+            const { outcome } = await bannerDeferredPrompt.userChoice;
+            console.log('Banner user choice:', outcome);
+            if (outcome === 'accepted') localStorage.setItem('pwaInstalled', 'true');
+            bannerDeferredPrompt = null;
+        } else {
+            console.log('No bannerDeferredPrompt, showing manual instructions');
+            showManualInstallInstructions();
+        }
+        hideBanner();
+    });
+
+    closeBtn.addEventListener('click', () => {
+        hideBanner();
+        localStorage.setItem('pwaBannerDismissed', 'true');
+    });
+}
+
+/* =========================================
+   Hide Banner
+   ========================================= */
+function hideBanner() {
+    const banner = document.getElementById('pwa-banner');
+    if (!banner) return;
+    banner.classList.add('-translate-y-full');
+}
+
+/* =========================================
+   Manual Install Instructions
+   ========================================= */
+function showManualInstallInstructions() {
+    const ua = navigator.userAgent.toLowerCase();
+    let instructions = '';
+    if (ua.includes('chrome') && !ua.includes('edg')) {
+        instructions = '1. Tap menu (⋮) → 2. Add to Home screen → 3. Add';
+    } else if (ua.includes('safari')) {
+        instructions = '1. Tap share (↗) → 2. Add to Home Screen → 3. Add';
+    } else {
+        instructions = '1. Look for "Install" or "Add to Home Screen" in browser menu.';
+    }
+    alert(instructions);
+}
+
+/* =========================================
+   Automatically show banner if popup not used
+   ========================================= */
+window.addEventListener('load', () => {
+    // Show main popup
+    showInstallPopup();
+
+    // Show banner automatically after 3 seconds if popup isn't accepted
+    setTimeout(() => {
+        if (!isAppInstalled() && !installPopupShown && bannerDeferredPrompt) {
+            console.log('Automatically showing PWA banner after 3 seconds');
+            showInstallBanner();
+        }
+    }, 3000);
+});
+
+/* =========================================
+   Handle appinstalled event
+   ========================================= */
+window.addEventListener('appinstalled', () => {
+    console.log('App installed event fired');
+    hideInstallPopup();
+    hideBanner();
+    localStorage.setItem('pwaInstalled', 'true');
+    localStorage.setItem('pwaBannerDismissed', 'true');
+});
+</script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

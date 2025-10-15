@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spell-It Kids</title>
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spell-It Kids">
+    <link rel="apple-touch-icon" href="public/favicon.ico">
+    
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Spell-It Kids - A fun and educational spelling game for children aged 4-10. Learn spelling through interactive gameplay!">
+    <meta name="keywords" content="spelling game, kids education, children learning, phonics, vocabulary">
+    <meta name="author" content="Spell-It Kids">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        .loading-container {
+            text-align: center;
+            color: white;
+        }
+        
+        .app-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 2rem;
+        }
+        
+        .loading-text {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* PWA Install Popup Styles */
+        .pwa-install-popup {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 20px;
+            max-width: 320px;
+            width: 90%;
+            z-index: 1000;
+            animation: slideUp 0.5s ease-out;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .pwa-install-popup.hidden {
+            display: none;
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .popup-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FBBF24, #F59E0B);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        .popup-content h3 {
+            margin: 0 0 10px 0;
+            color: #1F2937;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .popup-content p {
+            margin: 0 0 15px 0;
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .install-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .install-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .dismiss-btn {
+            background: transparent;
+            color: #6B7280;
+            border: 1px solid #E5E7EB;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .dismiss-btn:hover {
+            background: #F9FAFB;
+            color: #374151;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile responsive adjustments */
+        @media (max-width: 480px) {
+            .pwa-install-popup {
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                transform: none;
+                max-width: none;
+                width: auto;
+            }
+
+            .popup-buttons {
+                flex-direction: row;
+            }
+
+            .install-btn, .dismiss-btn {
+                flex: 1;
+            }
+        }
+    </style>
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fspellitk7537back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body>
+    <div class="loading-container">
+        <h1 class="app-title">🎯 Spell-It Kids</h1>
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading your spelling adventure...</p>
+    </div>
+
+    <!-- PWA Install Popup -->
+    <div id="pwa-install-popup" class="pwa-install-popup hidden">
+        <div class="popup-header">
+            <div class="popup-icon">🐝</div>
+            <div class="popup-content">
+                <h3>Install Spell-It Kids!</h3>
+                <p>Get the app on your device for the best spelling adventure! Play offline anytime, anywhere! 🌟</p>
+            </div>
+        </div>
+        <div class="popup-buttons">
+            <button id="install-btn" class="install-btn">📱 Install App</button>
+            <button id="dismiss-btn" class="dismiss-btn">Maybe Later</button>
+        </div>
+    </div>
+
+    <script>
+        // PWA Installation Logic
+        let deferredPrompt;
+        let installPromptShown = localStorage.getItem('pwaInstallPromptShown') === 'true';
+
+        // Listen for the beforeinstallprompt event
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('PWA Install prompt triggered');
+            // Prevent Chrome 67 and earlier from automatically showing the prompt
+            e.preventDefault();
+            // Store the event so it can be triggered later
+            deferredPrompt = e;
+            
+            // Show our custom install prompt if not shown before
+            if (!installPromptShown) {
+                showInstallPrompt();
+            }
+        });
+
+        function showInstallPrompt() {
+            const popup = document.getElementById('pwa-install-popup');
+            const installBtn = document.getElementById('install-btn');
+            const dismissBtn = document.getElementById('dismiss-btn');
+
+            // Show the popup with animation delay
+            setTimeout(() => {
+                popup.classList.remove('hidden');
+            }, 3000); // Show after 3 seconds
+
+            // Install button click handler
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    // Show the install prompt
+                    deferredPrompt.prompt();
+                    
+                    // Wait for the user to respond to the prompt
+                    const { outcome } = await deferredPrompt.userChoice;
+                    
+                    if (outcome === 'accepted') {
+                        console.log('User accepted the PWA install prompt');
+                        // Play success sound
+                        playInstallSound('success');
+                    } else {
+                        console.log('User dismissed the PWA install prompt');
+                        playInstallSound('dismiss');
+                    }
+                    
+                    // Clear the deferredPrompt
+                    deferredPrompt = null;
+                } else {
+                    // Fallback for browsers that don't support install prompt
+                    alert('To install this app:\n\n' +
+                          '• On Chrome/Edge: Click the menu (⋮) → "Install Spell-It Kids"\n' +
+                          '• On Safari: Click Share (📤) → "Add to Home Screen"\n' +
+                          '• On Firefox: Click the menu (☰) → "Install"');
+                }
+                
+                hideInstallPrompt();
+            });
+
+            // Dismiss button click handler
+            dismissBtn.addEventListener('click', () => {
+                hideInstallPrompt();
+                playInstallSound('dismiss');
+            });
+        }
+
+        function hideInstallPrompt() {
+            const popup = document.getElementById('pwa-install-popup');
+            popup.style.animation = 'slideDown 0.3s ease-in forwards';
+            
+            setTimeout(() => {
+                popup.classList.add('hidden');
+                popup.style.animation = '';
+            }, 300);
+            
+            // Mark as shown
+            localStorage.setItem('pwaInstallPromptShown', 'true');
+            installPromptShown = true;
+        }
+
+        // Play install-related sounds
+        function playInstallSound(type) {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                if (type === 'success') {
+                    // Happy installation sound
+                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.2);
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                } else if (type === 'dismiss') {
+                    // Gentle dismiss sound
+                    oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                }
+            } catch (error) {
+                console.log('Audio not available');
+            }
+        }
+
+        // Add slideDown animation for dismiss
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from {
+                    transform: translateX(-50%) translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(-50%) translateY(100px);
+                    opacity: 0;
+                }
+            }
+            
+            @media (max-width: 480px) {
+                @keyframes slideDown {
+                    from {
+                        transform: none;
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateY(100px);
+                        opacity: 0;
+                    }
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Service Worker Registration
+        // if ('serviceWorker' in navigator) {
+        //     window.addEventListener('load', function() {
+        //         navigator.serviceWorker.register('/sw.js')
+        //             .then(function(registration) {
+        //                 console.log('ServiceWorker registration successful');
+        //             })
+        //             .catch(function(err) {
+        //                 console.log('ServiceWorker registration failed');
+        //             });
+        //     });
+        // }
+
+        // <script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+                console.log('ServiceWorker registered with scope:', registration.scope);
+            })
+            .catch(function(err) {
+                console.log('ServiceWorker registration failed:', err);
+            });
+    });
+}
+</script>
+
+<script>
+        // Handle app install event
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('PWA was installed successfully');
+            hideInstallPrompt();
+            
+            // Show a thank you message
+            setTimeout(() => {
+                const thankYouDiv = document.createElement('div');
+                thankYouDiv.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: linear-gradient(135deg, #10B981, #059669);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 15px;
+                    font-family: 'Comic Sans MS', cursive;
+                    font-weight: bold;
+                    z-index: 1001;
+                    animation: slideUp 0.5s ease-out;
+                `;
+                thankYouDiv.textContent = '🎉 Thanks for installing Spell-It Kids!';
+                document.body.appendChild(thankYouDiv);
+                
+                setTimeout(() => {
+                    thankYouDiv.remove();
+                }, 3000);
+            }, 1000);
+        });
+
+        // Check if app is already installed
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+            console.log('App is running in standalone mode');
+            installPromptShown = true; // Don't show install prompt if already installed
+        }
+
+        // Redirect to level selection page after a short delay
+        setTimeout(function() {
+            window.location.href = 'pages/level_selection.html';
+        }, 2000);
+    </script>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>
